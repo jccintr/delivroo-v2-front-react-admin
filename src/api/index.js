@@ -29,6 +29,10 @@ export const Store = {
   me: () => request('/api/stores/me'),
   update: (data) => patch('/api/stores/me', data),
   setOpen: (isOpen) => patch('/api/stores/me/status', { isOpen }),
+  /** reenvia o código de confirmação do e-mail ({ verified: true } se já estava confirmado) */
+  resendEmailVerification: () => post('/api/stores/me/email-verification'),
+  /** confirma o e-mail da loja com o código de 6 dígitos */
+  verifyEmail: (code) => post('/api/stores/me/verify-email', { code }),
   uploadLogo: (file) => uploadFile('/api/stores/me/logo', 'logo', file),
   removeLogo: () => del('/api/stores/me/logo'),
   hours: () => request('/api/stores/me/business-hours'),

@@ -6,6 +6,7 @@ import { useOrders } from '../context/OrdersContext.jsx';
 import { useUI } from '../context/UIContext.jsx';
 import Icon from './Icon.jsx';
 import BillingBanner from './BillingBanner.jsx';
+import EmailVerifyBanner from './EmailVerifyBanner.jsx';
 import PriceReviewNotice from './PriceReviewNotice.jsx';
 import { isRestricted } from '../lib/billing.js';
 import { Logo, Spinner, cx } from './ui.jsx';
@@ -117,6 +118,7 @@ export default function AppShell() {
         </header>
         {offline && <div className="bg-cherry px-4 py-2 text-center text-sm font-semibold text-white">Sem conexão. Tentando reconectar…</div>}
         <BillingBanner />
+        <EmailVerifyBanner />
         {!store.isOpen && !restricted && <div className="bg-butter/30 px-4 py-2 text-center text-sm font-medium text-amber-900">Sua loja está <b>fechada</b>: os clientes veem o cardápio, mas não conseguem pedir.</div>}
         <PriceReviewNotice />
 
