@@ -1,6 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { centsToInput, parseBRLToCents } from '../lib/money.js';
 import Icon from './Icon.jsx';
+import simbolo from '../assets/brand/simbolo.png';
+import simboloEscuro from '../assets/brand/simbolo-escuro.png';
 
 // deve acompanhar IMAGE_MAX_MB da API (padrão 3); a API é quem decide de fato
 const MAX_IMAGE_MB = Number(import.meta.env.VITE_IMAGE_MAX_MB) || 3;
@@ -8,31 +10,24 @@ const MAX_IMAGE_MB = Number(import.meta.env.VITE_IMAGE_MAX_MB) || 3;
 export const cx = (...c) => c.filter(Boolean).join(' ');
 
 /**
- * Marca do Delivroo — idêntica ao logo da landing page (Logo2): círculo laranja-claro com o hambúrguer
- * "lunch_dining" do Material Design em laranja-escuro. O ícone é um SVG inline (o mesmo de
- * react-icons/md MdLunchDining) para não adicionar dependência ao painel.
+ * Marca Delicardápio (18/12/2026) — igual ao logo da landing page: símbolo (cloche com o tablet) em imagem
+ * e o nome em texto na fonte Baloo 2, com "Deli" em tinta e "cardápio" em vermelho.
+ * `light` = para fundo escuro: símbolo com tablet branco, "Deli" branco e "cardápio" em laranja.
  */
-const SIZES = { sm: { mark: 26, text: 'text-lg' }, md: { mark: 34, text: 'text-2xl' }, lg: { mark: 44, text: 'text-3xl' } };
+const SIZES = { sm: { mark: 28, text: 'text-lg' }, md: { mark: 36, text: 'text-2xl' }, lg: { mark: 46, text: 'text-3xl' } };
 
-export function LogoMark({ size = 'md', className = '' }) {
-  return (
-    <div
-      className={cx('flex shrink-0 items-center justify-center rounded-full bg-orange-light p-1', className)}
-      style={{ width: SIZES[size].mark, height: SIZES[size].mark }}
-    >
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" className="text-orange-deep" aria-hidden="true">
-        <path fillRule="evenodd" d="M22 10c.32-3.28-4.28-6-9.99-6S1.7 6.72 2.02 10zM5.35 13.5c.55 0 .78.14 1.15.36.45.27 1.07.64 2.18.64s1.73-.37 2.18-.64c.37-.23.59-.36 1.15-.36.55 0 .78.14 1.15.36.45.27 1.07.64 2.18.64s1.73-.37 2.18-.64c.37-.23.59-.36 1.15-.36.55 0 .78.14 1.15.36.45.27 1.07.63 2.17.64v-1.98s-.79-.16-1.16-.38c-.45-.27-1.07-.64-2.18-.64s-1.73.37-2.18.64c-.37.23-.6.36-1.15.36s-.78-.14-1.15-.36c-.45-.27-1.07-.64-2.18-.64s-1.73.37-2.18.64c-.37.23-.59.36-1.15.36-.55 0-.78-.14-1.15-.36-.45-.27-1.07-.64-2.18-.64s-1.73.37-2.18.64c-.37.23-.59.36-1.15.36v2c1.11 0 1.73-.37 2.21-.64.37-.23.59-.36 1.14-.36M2 16v2c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-2z" />
-      </svg>
-    </div>
-  );
+export function LogoMark({ size = 'md', light = false, className = '' }) {
+  return <img src={light ? simboloEscuro : simbolo} alt="" aria-hidden="true" className={cx('w-auto shrink-0', className)} style={{ height: SIZES[size].mark }} />;
 }
 
-/** `light` = para fundo escuro (texto branco), como o `dark` do Logo2 da landing */
+/** `light` = para fundo escuro, como o `dark` do Logo da landing */
 export function Logo({ light = false, size = 'md', className = '' }) {
   return (
-    <span className={cx('inline-flex items-center gap-2.5', className)}>
-      <LogoMark size={size} />
-      <span className={cx('font-display font-extrabold tracking-tight', SIZES[size].text, light ? 'text-white' : 'text-ink')}>Delivroo</span>
+    <span className={cx('inline-flex items-center gap-2', className)}>
+      <LogoMark size={size} light={light} />
+      <span className={cx('font-display font-extrabold leading-none tracking-tight', SIZES[size].text, light ? 'text-white' : 'text-ink')}>
+        Deli<span className={light ? 'text-orange' : 'text-red'}>cardápio</span>
+      </span>
     </span>
   );
 }
@@ -94,6 +89,31 @@ export function Field({ label, hint, error, children, className }) {
 }
 
 export const Input = ({ className, ...p }) => <input {...p} className={cx(inputCls, className)} />;
+/**
+ * Campo de senha com botão para mostrar/ocultar (18/12/2026).
+ * Recebe as mesmas props do Input (id, autoComplete, minLength…); o tipo é controlado aqui.
+ */
+export function PasswordInput({ className, ...p }) {
+  const [visible, setVisible] = useState(false);
+  const label = visible ? 'Ocultar senha' : 'Mostrar senha';
+  return (
+    <div className="relative">
+      <input {...p} type={visible ? 'text' : 'password'} className={cx(inputCls, 'pr-11', className)} />
+      <button
+        type="button"
+        onClick={() => setVisible((v) => !v)}
+        aria-label={label}
+        aria-pressed={visible}
+        aria-controls={p.id}
+        title={label}
+        className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-xl text-ink-soft transition hover:text-ink focus-visible:outline-offset-[-2px]"
+      >
+        <Icon name={visible ? 'eyeOff' : 'eye'} className="size-5" />
+      </button>
+    </div>
+  );
+}
+
 export const Textarea = ({ className, ...p }) => <textarea rows={3} {...p} className={cx(inputCls, 'resize-y', className)} />;
 export const Select = ({ className, children, ...p }) => (
   <select {...p} className={cx(inputCls, 'appearance-none bg-[url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%236B5D4F%27 stroke-width=%272%27><path d=%27M6 9l6 6 6-6%27/></svg>")] bg-[length:18px] bg-[right_.7rem_center] bg-no-repeat pr-9', className)}>{children}</select>

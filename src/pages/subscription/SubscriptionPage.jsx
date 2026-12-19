@@ -37,7 +37,7 @@ function PixQr({ payload }) {
 
 function PixBox({ pix, invoice }) {
   if (!pix) {
-    return <p className="rounded-xl bg-cream-2 px-3 py-2 text-sm text-ink-soft">A chave Pix do Delivroo ainda não foi configurada. Fale com o suporte do Delivroo para receber os dados de pagamento.</p>;
+    return <p className="rounded-xl bg-cream-2 px-3 py-2 text-sm text-ink-soft">A chave Pix do Delicardápio ainda não foi configurada. Fale com o suporte do Delicardápio para receber os dados de pagamento.</p>;
   }
   return (
     <div className="rounded-xl border border-line bg-cream p-4" data-testid="pix-box">
@@ -92,7 +92,7 @@ function InvoiceCard({ invoice, pix, onReported }) {
         ) : (
           <>
             <Button onClick={report} loading={busy}>Já paguei</Button>
-            <span className="text-xs text-ink-soft">Depois de fazer o Pix, clique aqui para avisar. A confirmação é feita pelo Delivroo.</span>
+            <span className="text-xs text-ink-soft">Depois de fazer o Pix, clique aqui para avisar. A confirmação é feita pelo Delicardápio.</span>
           </>
         )}
       </div>
@@ -182,7 +182,7 @@ export default function SubscriptionPage() {
           <section aria-labelledby="plans-title">
             <h2 id="plans-title" className="mb-3 font-display text-xl font-extrabold">{hasPlan ? 'Planos disponíveis' : 'Escolha seu plano'}</h2>
             {plans.length === 0 ? (
-              <Card className="p-5 text-sm text-ink-soft">Os planos ainda não estão disponíveis. {access.billing.status === 'TRIALING' ? 'Você continua no teste grátis e avisaremos quando for a hora de escolher.' : 'Fale com o suporte do Delivroo.'}</Card>
+              <Card className="p-5 text-sm text-ink-soft">Os planos ainda não estão disponíveis. {access.billing.status === 'TRIALING' ? 'Você continua no teste grátis e avisaremos quando for a hora de escolher.' : 'Fale com o suporte do Delicardápio.'}</Card>
             ) : (
               <div className="grid gap-3 sm:grid-cols-2">
                 {plans.map((p) => <PlanCard key={p.id} plan={p} hasPlan={hasPlan} current={subscription.planId === p.id} busy={choosing === p.id} onChoose={choose} />)}

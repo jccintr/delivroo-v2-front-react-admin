@@ -91,5 +91,5 @@ export const Subscription = {
   get: () => request('/api/stores/subscription'),
   choosePlan: (planId) => put('/api/stores/subscription/plan', { planId }),
   reportPayment: (invoiceId, note) => post(`/api/stores/subscription/invoices/${invoiceId}/report-payment`, note ? { note } : {}),
-  exportData: (slug) => download('/api/stores/me/export', `delivroo-${slug}.json`),
+  exportData: (slug) => download('/api/stores/me/export', `delicardapio-${slug}.json`),
 };

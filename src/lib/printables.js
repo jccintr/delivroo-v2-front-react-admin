@@ -61,7 +61,7 @@ h1{font-size:17pt;line-height:1.05;text-align:center}
     <div class="qr">${qrSvg(target, colors)}</div>
     <div class="link">${esc(shortLink(link))}</div>
   </div>
-  <div class="foot">Cardápio digital Delivroo</div>
+  <div class="foot">Cardápio digital Delicardápio</div>
 </div>`);
 }
 
@@ -99,7 +99,7 @@ h1{font-size:34pt;line-height:1.02;text-align:center}
     <div class="steps"><div><b>1</b>Abra a câmera do celular</div><div><b>2</b>Aponte para o QR Code</div><div><b>3</b>Escolha e faça seu pedido</div></div>
     <div class="link">${esc(shortLink(link))}</div>
   </div>
-  <div class="foot">Cardápio digital Delivroo</div>
+  <div class="foot">Cardápio digital Delicardápio</div>
 </div>`);
 }
 

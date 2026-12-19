@@ -4,7 +4,7 @@ import { Auth } from '../api/index.js';
 import { errorMessage } from '../api/client.js';
 import CityPicker from '../components/CityPicker.jsx';
 import TemplatePicker from '../components/TemplatePicker.jsx';
-import { Button, Field, Input, Logo } from '../components/ui.jsx';
+import { Button, Field, Input, Logo, PasswordInput } from '../components/ui.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import useResource from '../hooks/useResource.js';
 import { formatWait, sendResetCode, throttleMessage, validateReset } from '../lib/passwordReset.js';
@@ -19,7 +19,7 @@ function Frame({ title, subtitle, children, footer }) {
           <h2 className="font-display text-5xl font-extrabold leading-[1.05]">Sua loja,<br />seus pedidos,<br /><span className="text-orange">tudo no controle.</span></h2>
           <p className="mt-4 max-w-md text-white/70">Receba pedidos em tempo real, atualize o cardápio e acompanhe suas vendas — do celular ou do computador.</p>
         </div>
-        <p className="text-sm text-white/40">Delivroo · painel da loja</p>
+        <p className="text-sm text-white/40">Delicardápio · painel da loja</p>
         <div className="absolute -bottom-24 -right-24 size-80 rounded-full bg-orange/20 blur-3xl" />
       </div>
       <div className="flex items-center justify-center px-5 py-10">
@@ -54,7 +54,7 @@ export function LoginPage() {
     <Frame title="Entrar" subtitle="Acesse o painel da sua loja." footer={<>Ainda não tem loja? <Link to="/cadastro" className="font-bold text-orange hover:underline">Cadastre-se</Link></>}>
       <form onSubmit={submit} className="space-y-4">
         <Field label="E-mail">{(id) => <Input id={id} type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />}</Field>
-        <Field label="Senha">{(id) => <Input id={id} type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />}</Field>
+        <Field label="Senha">{(id) => <PasswordInput id={id} autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />}</Field>
         <div className="-mt-1 text-right"><Link to="/recuperar-senha" state={{ email: email.trim() }} className="text-sm font-semibold text-orange hover:underline">Esqueci minha senha</Link></div>
         {state?.notice && <p role="status" className="rounded-xl bg-mint-light px-3 py-2 text-sm font-medium text-ink">{state.notice}</p>}
         {error && <p role="alert" className="rounded-xl bg-cherry/10 px-3 py-2 text-sm font-medium text-cherry">{error}</p>}
@@ -92,7 +92,7 @@ export function RegisterPage() {
         <Field label="WhatsApp / telefone">{(id) => <Input id={id} required inputMode="tel" value={f.phone} onChange={set('phone')} placeholder="(00) 00000-0000" />}</Field>
         <CityPicker value={f.city} onChange={(city) => setF((x) => ({ ...x, city }))} />
         <Field label="E-mail">{(id) => <Input id={id} type="email" autoComplete="username" required value={f.email} onChange={set('email')} />}</Field>
-        <Field label="Senha" hint="Mínimo de 6 caracteres.">{(id) => <Input id={id} type="password" autoComplete="new-password" required minLength={6} value={f.password} onChange={set('password')} />}</Field>
+        <Field label="Senha" hint="Mínimo de 6 caracteres.">{(id) => <PasswordInput id={id} autoComplete="new-password" required minLength={6} value={f.password} onChange={set('password')} />}</Field>
         {templates?.length > 1 && (
           <div>
             <TemplatePicker templates={templates} value={f.template} onChange={(template) => setF((x) => ({ ...x, template }))} />
@@ -173,8 +173,8 @@ export function ForgotPasswordPage() {
           <Input id={id} inputMode="numeric" autoComplete="one-time-code" maxLength={6} required autoFocus value={code} placeholder="000000"
             onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))} className="text-center font-mono" style={{ fontSize: 24, letterSpacing: '0.4em' }} />
         )}</Field>
-        <Field label="Nova senha" hint="De 6 a 72 caracteres.">{(id) => <Input id={id} type="password" autoComplete="new-password" required minLength={6} maxLength={72} value={password} onChange={(e) => setPassword(e.target.value)} />}</Field>
-        <Field label="Repita a nova senha">{(id) => <Input id={id} type="password" autoComplete="new-password" required minLength={6} maxLength={72} value={confirm} onChange={(e) => setConfirm(e.target.value)} />}</Field>
+        <Field label="Nova senha" hint="De 6 a 72 caracteres.">{(id) => <PasswordInput id={id} autoComplete="new-password" required minLength={6} maxLength={72} value={password} onChange={(e) => setPassword(e.target.value)} />}</Field>
+        <Field label="Repita a nova senha">{(id) => <PasswordInput id={id} autoComplete="new-password" required minLength={6} maxLength={72} value={confirm} onChange={(e) => setConfirm(e.target.value)} />}</Field>
         {error && <p role="alert" className="rounded-xl bg-cherry/10 px-3 py-2 text-sm font-medium text-cherry">{error}</p>}
         <Button type="submit" size="lg" className="w-full" loading={busy}>Alterar senha</Button>
         <div className="flex items-center justify-between text-sm">

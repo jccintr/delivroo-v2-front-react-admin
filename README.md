@@ -1,4 +1,4 @@
-# Delivroo — Painel da loja (web)
+# Delicardápio — Painel da loja (web)
 
 Aplicativo web responsivo (celular, tablet e desktop) para o lojista gerenciar **pedidos, cardápio, adicionais/obrigatórios e configurações** da loja.
 Stack: Vite + React 19 + Tailwind v4 (JavaScript). Consome a `delivroo-api-v2`.
@@ -32,7 +32,7 @@ Deploy estático: `vercel.json` e `public/_redirects` já cuidam do roteamento S
 - **Cardápio** — produtos (foto, categoria, descrição, vários tamanhos/preços, disponível), categorias (ordem, ativar, renomear), e **grupos de adicionais e obrigatórios**: regra de escolha (obrigatório/opcional, mínimo, máximo, repetição da mesma opção, cobrar soma ou a mais cara), opções com foto, preço, padrão e **preço por tamanho**; vínculo dos grupos aos produtos.
 - **Configurações** — link da loja (copiar/abrir) e **QR Code do cardápio** (veja abaixo), logo, nome, cores do cardápio, endereço, tempos de espera, PIX, horários de funcionamento (várias faixas por dia), bairros e taxas, formas de pagamento e mensagens de WhatsApp por status.
 - **QR Code do cardápio** (Configurações > Loja > *QR Code*) — gerado no próprio navegador (biblioteca `qrcode`), sem chamar a API. Aponta para `link-da-loja?origem=qr` (o impresso não pode ser trocado depois; a origem já vai no link para medir pedidos vindos dele). Baixa em **PNG** (~1000 px) e **SVG** (vetor, para a gráfica); a cor da loja só é usada se tiver contraste suficiente com o branco. A aba *Para imprimir* gera **display de mesa (A6)**, **folha com 12 adesivos redondos (A4)** e **cartaz (A4)** com logo, nome e cores da loja, impressos por um iframe (*Salvar como PDF* no diálogo gera o arquivo). Lógica em `src/lib/qr.js` e `src/lib/printables.js`.
-- **Assinatura** — situação (teste grátis de 14 dias, em dia, em atraso, suspensa), escolha/troca de plano, fatura em aberto com a **chave Pix do Delivroo** (copiar) e botão **Já paguei**, histórico de faturas e **Baixar meus dados**. Faixa de aviso no topo quando o teste/pagamento está perto de vencer ou em atraso (7 dias de carência). Com a assinatura **suspensa** o painel mostra só *Pedidos* (para concluir os em andamento) e *Assinatura*; o cardápio público fica fora do ar até o pagamento ser confirmado.
+- **Assinatura** — situação (teste grátis de 14 dias, em dia, em atraso, suspensa), escolha/troca de plano, fatura em aberto com a **chave Pix do Delicardápio** (copiar) e botão **Já paguei**, histórico de faturas e **Baixar meus dados**. Faixa de aviso no topo quando o teste/pagamento está perto de vencer ou em atraso (7 dias de carência). Com a assinatura **suspensa** o painel mostra só *Pedidos* (para concluir os em andamento) e *Assinatura*; o cardápio público fica fora do ar até o pagamento ser confirmado.
 - Botão **Aberta/Fechada** sempre visível (abrir inicia um novo turno).
 
 ## Estrutura
@@ -46,7 +46,7 @@ src/lib        dinheiro (centavos), telefone, datas, fluxo de status, regras de 
 tests          unitários das regras (vitest)
 ```
 
-Identidade visual (cores, fonte Baloo 2 e ícone) vem da landing page do Delivroo.
+Identidade visual (cores, fonte Baloo 2 e logo) vem da landing page do Delicardápio. O símbolo do logo fica em `src/assets/brand/` (versão clara e versão para fundo escuro).
 
 ## Observações
 

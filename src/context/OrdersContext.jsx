@@ -97,7 +97,7 @@ export function OrdersProvider({ children }) {
 
   // título da aba mostra pedidos aguardando
   useEffect(() => {
-    document.title = pending ? `(${pending}) Novo pedido · Delivroo Loja` : 'Delivroo Loja';
+    document.title = pending ? `(${pending}) Novo pedido · Delicardápio` : 'Delicardápio · Painel da loja';
   }, [pending]);
 
   const value = useMemo(() => ({
